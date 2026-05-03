@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <string.h>
+
+void ingresarDatos(char nombres[][50], float precios[], int *n);
+float calcularTotal(float precios[], int n);
+void productoCaroBarato(float precios[], char nombres[][50], int n);
+float calcularPromedio(float precios[], int n);
+void buscarProducto(char nombres[][50], float precios[], int n);
+
+int main() {
+    char nombres[10][50];
+    float precios[10];
+    int n;
+
+    ingresarDatos(nombres, precios, &n);
+
+    printf("\n--- RESULTADOS ---\n");
+
+    float total = calcularTotal(precios, n);
+    printf("Total del inventario: %.2f\n", total);
+
+    productoCaroBarato(precios, nombres, n);
+
+    float promedio = calcularPromedio(precios, n);
+    printf("Precio promedio: %.2f\n", promedio);
+
+    buscarProducto(nombres, precios, n);
+
+    return 0;
+}
+
+// Función para ingresar datos
+void ingresarDatos(char nombres[][50], float precios[], int *n) {
+    printf("Ingrese el numero de productos (max 10): ");
+    scanf("%d", n);
+
+    if (*n > 10) {
+        *n = 10;
+        printf("Se limitó a 10 productos.\n");
+    }
+
+    for (int i = 0; i < *n; i++) {
+        printf("\nNombre del producto %d: ", i + 1);
+        scanf("%s", nombres[i]);
+
+        printf("Precio del producto %d: ", i + 1);
+        scanf("%f", &precios[i]);
+    }
+}
+
+// Función para calcular total
+float calcularTotal(float precios[], int n) {
+    float total = 0;
+    for (int i = 0; i < n; i++) {
+        total += precios[i];
+    }
+    return total;
+}
+
+// Función para encontrar el más caro y barato
+void productoCaroBarato(float precios[], char nombres[][50], int n) {
+    int caro = 0, barato = 0;
+
+    for (int i = 1; i < n; i++) {
+        if (precios[i] > precios[caro]) {
+            caro = i;
+        }
+        if (precios[i] < precios[barato]) {
+            barato = i;
+        }
+    }
+
+    printf("Producto mas caro: %s (%.2f)\n", nombres[caro], precios[caro]);
+    printf("Producto mas barato: %s (%.2f)\n", nombres[barato], precios[barato]);
+}
+
+// Función para calcular promedio
+float calcularPromedio(float precios[], int n) {
+    float total = calcularTotal(precios, n);
+    return total / n;
+}
+
+// Función para buscar producto
+void buscarProducto(char nombres[][50], float precios[], int n) {
+    char buscado[50];
+    int encontrado = 0;
+
+    printf("\nIngrese el nombre del producto a buscar: ");
+    scanf("%s", buscado);
+
+    for (int i = 0; i < n; i++) {
+        if (strcmp(nombres[i], buscado) == 0) {
+            printf("Producto encontrado: %s - Precio: %.2f\n", nombres[i], precios[i]);
+            encontrado = 1;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        printf("Producto no encontrado.\n");
+    }
+}
